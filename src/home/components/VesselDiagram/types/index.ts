@@ -1,4 +1,5 @@
 export type { default as Camera } from './Camera';
+export type { default as CoachroofOptions } from './CoachroofOptions';
 export type { default as DrawVesselOptions } from './DrawVesselOptions';
 export type { default as LineEmphasis } from './LineEmphasis';
 export type { default as Palette } from './Palette';

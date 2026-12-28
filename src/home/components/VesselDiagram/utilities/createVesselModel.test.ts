@@ -8,11 +8,16 @@ import readKeelDepth from './readKeelDepth';
 import readSectionPoint from './readSectionPoint';
 
 describe('the vessel geometry', () => {
-  it('should carry its beam aft to a transom and fine it away at the stem', () => {
+  it('should carry its beam aft to a broad stern and fine it away at the stem', () => {
     expect(readHalfBeam(1)).toBeCloseTo(0, 2);
     expect(readHalfBeam(0)).toBeGreaterThan(0);
-    expect(readHalfBeam(0.42)).toBeGreaterThan(readHalfBeam(0));
-    expect(readHalfBeam(0.42)).toBeGreaterThan(readHalfBeam(0.8));
+    expect(readHalfBeam(0.45)).toBeGreaterThan(readHalfBeam(0));
+    expect(readHalfBeam(0.45)).toBeGreaterThan(readHalfBeam(0.8));
+  });
+
+  it('should rake the stem forward of the forefoot and fall the stern away into a scoop', () => {
+    expect(readSectionPoint(1, 1).x).toBeGreaterThan(readSectionPoint(1, 0).x);
+    expect(readSectionPoint(0, 1).x).toBeLessThan(readSectionPoint(0, 0).x);
   });
 
   it('should bring the hull back to the waterline at both ends', () => {
@@ -42,6 +47,20 @@ describe('the vessel geometry', () => {
         expect(Number.isFinite(z)).toBe(true);
       });
     });
+  });
+
+  /*
+   * A hull is symmetrical about its centreline, so a camera tipped the wrong
+   * way draws very nearly the same picture — until something is drawn on that
+   * centreline, which then lands on the wrong side of the deck.
+   */
+  it('should look down on the vessel, so the far deck edge sits above the near one', () => {
+    const camera = { distance: 24, pitch: 0.26, yaw: 0 };
+    const far = projectPoint({ x: 0, y: 1, z: 2 }, camera);
+    const near = projectPoint({ x: 0, y: 1, z: -2 }, camera);
+
+    expect(far.depth).toBeGreaterThan(near.depth);
+    expect(far.y).toBeGreaterThan(near.y);
   });
 
   it('should draw the near side of the hull larger than the far side', () => {

@@ -1,19 +1,21 @@
 /*
  * The drawing is given the room the blueprint asks for, and a ground of its
- * own so the faint lattice inside the hull has something to sit against.
+ * own so the faint lattice inside the hull has something to sit against. It is
+ * squarer than a photograph would be because the rig is as tall as the hull is
+ * long, and a wide panel would leave the boat small in the middle of it.
  */
 .canvas {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   background: var(--surface-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   display: block;
-  max-height: 520px;
+  max-height: 560px;
   width: 100%;
 }
 
 @media (max-width: 639px) {
   .canvas {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
   }
 }

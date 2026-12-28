@@ -21,8 +21,8 @@ const PITCH_SECONDS = 26;
 const CAMERA_DISTANCE = 24;
 
 /** The model units a broadside view is fitted across and down, which sets how large the drawing may ever be. */
-const FIT_WIDTH = 11;
-const FIT_HEIGHT = 6.2;
+const FIT_WIDTH = 11.6;
+const FIT_HEIGHT = 8;
 
 /** How much of the canvas is left clear around the drawing. */
 const MARGIN = 0.08;
@@ -35,7 +35,7 @@ const MARGIN = 0.08;
 const MAX_ZOOM = 1.4;
 
 /** Half the longest thing in the model, which the depth fade is measured against. */
-const MODEL_RADIUS = 5.4;
+const MODEL_RADIUS = 5.8;
 
 /** How many steps the depth fade is quantised into, so a frame is a handful of strokes rather than hundreds. */
 const DEPTH_STEPS = 6;
