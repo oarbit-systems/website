@@ -1,4 +1,5 @@
 import { type FC, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { LuArrowRight, LuCheck } from 'react-icons/lu';
 
@@ -17,6 +18,7 @@ import type { Props } from './types';
  * focus as well as the pointer, so it reads the same by keyboard.
  */
 const MegaMenu: FC<Props> = ({ id, onNavigate, section }) => {
+  const { t } = useTranslation();
   const [activeIndex, setActiveIndex] = useState(0);
   const active = section.items[activeIndex] ?? section.items[0];
 
@@ -40,8 +42,8 @@ const MegaMenu: FC<Props> = ({ id, onNavigate, section }) => {
                 </span>
 
                 <span className={styles.itemWords}>
-                  <span className={styles.itemLabel}>{label}</span>
-                  <span className={styles.itemDescription}>{description}</span>
+                  <span className={styles.itemLabel}>{t(label)}</span>
+                  <span className={styles.itemDescription}>{t(description)}</span>
                 </span>
               </Link>
             </li>
@@ -52,20 +54,20 @@ const MegaMenu: FC<Props> = ({ id, onNavigate, section }) => {
         <aside aria-live="polite" className={styles.detail} id={`${id}-detail`}>
           {active && (
             <>
-              <p className={styles.detailTitle}>{active.label}</p>
-              <p className={styles.detailSummary}>{active.summary}</p>
+              <p className={styles.detailTitle}>{t(active.label)}</p>
+              <p className={styles.detailSummary}>{t(active.summary)}</p>
 
               <ul className={styles.highlights}>
                 {active.highlights.map((highlight) => (
                   <li className={styles.highlight} key={highlight}>
                     <LuCheck aria-hidden="true" className={styles.tick} focusable="false" size={16} />
-                    {highlight}
+                    {t(highlight)}
                   </li>
                 ))}
               </ul>
 
               <Link className={styles.detailLink} onClick={onNavigate} to={active.to}>
-                {active.label} in detail
+                {t('platform:labels.itemInDetail', { label: t(active.label) })}
                 <LuArrowRight aria-hidden="true" focusable="false" size={16} />
               </Link>
             </>
@@ -75,7 +77,7 @@ const MegaMenu: FC<Props> = ({ id, onNavigate, section }) => {
 
       <div className={styles.footer}>
         <Link className={styles.overview} onClick={onNavigate} to={section.to}>
-          All {section.label.toLowerCase()}
+          {t('platform:labels.allOfSection', { section: t(section.label).toLowerCase() })}
           <LuArrowRight aria-hidden="true" focusable="false" size={16} />
         </Link>
       </div>

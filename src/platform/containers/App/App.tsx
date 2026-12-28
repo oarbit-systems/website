@@ -1,4 +1,5 @@
 import { type FC, useMemo, useState } from 'react';
+import { I18nextProvider, useTranslation } from 'react-i18next';
 import { BrowserRouter, Route, Routes } from 'react-router';
 
 // components
@@ -27,7 +28,8 @@ import type { Props } from './types';
 import createStore from '@/platform/utilities/createStore';
 import createTokensCss from '@/platform/utilities/createTokensCss';
 
-const App: FC<Props> = ({ logger }) => {
+const App: FC<Props> = ({ i18n, logger }) => {
+  const { t } = useTranslation();
   /*
    * The store is a vanilla store held in context rather than a module, so it is
    * created once for this instance and never shared with another.
@@ -37,27 +39,33 @@ const App: FC<Props> = ({ logger }) => {
    * The tokens are rendered from the same source the brand page offers for
    * copying, so the site can never draw with values a consumer would not get.
    */
-  const tokensCss = useMemo(() => createTokensCss(), []);
+  const tokensCss = useMemo(() => createTokensCss(t), [t]);
 
   return (
-    <StoreProvider store={store}>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <style>{tokensCss}</style>
+    /*
+     * The i18n instance is handed down the tree rather than taken from the
+     * module, so a test, or a second instance, can have one of its own.
+     */
+    <I18nextProvider i18n={i18n}>
+      <StoreProvider store={store}>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <style>{tokensCss}</style>
 
-        <Routes>
-          <Route element={<SiteLayout />}>
-            <Route element={<HomePage />} index />
-            <Route element={<ProductsPage />} path={ROUTE_PATHS.products} />
-            <Route element={<OarbitPage />} path={ROUTE_PATHS.oarbit} />
-            <Route element={<SolutionsPage />} path={ROUTE_PATHS.solutions} />
-            <Route element={<RoroPage />} path={ROUTE_PATHS.roro} />
-            <Route element={<ContactPage />} path={ROUTE_PATHS.contact} />
-            <Route element={<BrandPage />} path={ROUTE_PATHS.brand} />
-            <Route element={<NotFoundPage />} path="*" />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </StoreProvider>
+          <Routes>
+            <Route element={<SiteLayout />}>
+              <Route element={<HomePage />} index />
+              <Route element={<ProductsPage />} path={ROUTE_PATHS.products} />
+              <Route element={<OarbitPage />} path={ROUTE_PATHS.oarbit} />
+              <Route element={<SolutionsPage />} path={ROUTE_PATHS.solutions} />
+              <Route element={<RoroPage />} path={ROUTE_PATHS.roro} />
+              <Route element={<ContactPage />} path={ROUTE_PATHS.contact} />
+              <Route element={<BrandPage />} path={ROUTE_PATHS.brand} />
+              <Route element={<NotFoundPage />} path="*" />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </StoreProvider>
+    </I18nextProvider>
   );
 };
 

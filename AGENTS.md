@@ -21,9 +21,10 @@ The full tree, with a note on what each directory holds, is in the [project stru
 ## Key Directories
 
 - `src/platform/` — everything more than one page uses: components, tokens, the store, the router shell, hooks, providers, enums, shared types and utilities.
-- `src/<page>/` — one directory per page, each holding its own `Page.tsx`, `Page.module.css` and `index.ts`. The directory is named for the page, not the URL: `src/oarbit/` serves `/products/oarbit`.
+- `src/<page>/` — one directory per page, each holding its own `Page.tsx`, `Page.module.css`, `index.ts` and `translations/`. The directory is named for the page, not the URL: `src/oarbit/` serves `/products/oarbit`.
 - `src/platform/constants/` — the brand tokens. **The source of truth for every value on the site.**
 - `src/platform/slices/` — the Zustand store, one slice per concern.
+- `src/platform/translations/` — the strings more than one page uses: the masthead, the footer, the form, the shared button labels. The `platform` namespace, and the default one.
 - `public/images/` — every image, flat and served as it is, which is why the pages reference it by address rather than importing it. The name does the work a directory would: `<name>[-<modifier>].svg` for vectors, `<name>[-<modifier>]@<width>x<height>.{jpg,png}` for raster. **Adding one means adding it to `AssetGroups.ts` too**: nothing globs `public/`, and that list is what the brand page shows.
 - `assets/` — only what this repository's own README needs. Nothing the site renders belongs here.
 
@@ -40,10 +41,12 @@ Read the standard before writing code it covers. The skills in `.claude/skills/`
 ## Engineering Rules
 
 - **Every value is a token.** Colour, spacing, radius, shadow and type sizes come from `src/platform/constants` and reach the page as custom properties. Writing a literal is how the brand page and the product drift apart. The exceptions are listed in the CSS standard, and each one carries a comment.
+- **Every string is a key, and a page owns its own.** No component, page or constant holds a literal a reader will see. A page's words live in `src/<page>/translations/en.ts`; what more than one page uses lives in `src/platform/translations/en.ts`. They reach the page through `t('<namespace>:<kind>.<name>')`, or through `<Trans />` where the sentence carries a link. A constant that holds copy — a menu label, a token's usage note — holds the key, and the component that renders it calls `t()`.
+- **A page directory's name is its namespace.** `src/home/translations/en.ts` is reached as `t('home:…')`. The namespaces are gathered in `main.ts`, which is the only thing that sits above both the pages and the platform: a barrel inside `platform/` would have the shared layer importing the pages that depend on it.
 - **The brand page renders the live components**, not pictures of them, so the kit cannot describe something the site no longer does. When a shared component changes, check how it reads on `/brand`.
 - **`SiteLayout` is the store boundary.** It reads the store and passes props down; components below it stay lazy and take props. A page unit may read the store for its own subtree.
 - **Routes live in `RoutePaths.ts`.** `vite.config.ts` reads the same constant to emit an `index.html` per route, so adding a route there is all a new page needs to be deep-linkable.
-- **Add a page** as a new `src/<page>/` directory with a `Page.tsx`, a path in `RoutePaths.ts`, a `<Route>` in `App.tsx`, and an entry in `MenuSections.ts`, `NavItems.ts` or `FooterColumns.ts`.
+- **Add a page** as a new `src/<page>/` directory with a `Page.tsx`, a `translations/en.ts` registered as a namespace in `main.ts`, a path in `RoutePaths.ts`, a `<Route>` in `App.tsx`, and an entry in `MenuSections.ts`, `NavItems.ts` or `FooterColumns.ts`.
 - **The masthead menus come from `MenuSections.ts`.** The overview pages render from the same constant, so a product added to the menu appears on its overview page without a second edit.
 - **Say only what is known.** The product is unreleased. Do not invent prices, dates, specifications, availability or company details; leave them out and say they are missing.
 - **Write in the brand voice**: a calm, experienced crew member. What to do first, then why. The boat's own words, with the rare ones explained. Never joke about safety.

@@ -9,46 +9,46 @@ import type { MenuSection } from '@/platform/types';
 
 /**
  * The two dropdowns in the masthead. Each label is itself a link to an overview
- * page, so the menu is a shortcut rather than the only way in.
+ * page, so the menu is a shortcut rather than the only way in. Every word here
+ * is a translation key, read through t() where it is rendered.
  */
 export const MENU_SECTIONS: MenuSection[] = [
   {
     items: [
       {
         brand: BrandEnum.Oarbit,
-        description: 'The on-board assistant',
+        description: 'platform:captions.oarbitDescription',
         highlights: [
-          'Reads your engine and equipment manuals',
-          'Answers at the chart table, far from signal',
-          'Names the manual and page behind every answer',
-          'Keeps the maintenance log as you work',
+          'platform:captions.oarbitHighlightManuals',
+          'platform:captions.oarbitHighlightSignal',
+          'platform:captions.oarbitHighlightSource',
+          'platform:captions.oarbitHighlightLog',
         ],
-        label: 'Oarbit',
-        summary:
-          'A device that lives on the boat and answers from your vessel’s own manuals, handbooks and maintenance log.',
+        label: 'platform:labels.markOarbit',
+        summary: 'platform:captions.oarbitSummary',
         to: ROUTE_PATHS.oarbit,
       },
     ],
-    label: 'Products',
+    label: 'platform:labels.products',
     to: ROUTE_PATHS.products,
   },
   {
     items: [
       {
         brand: BrandEnum.Roro,
-        description: 'The intelligence inside Oarbit',
+        description: 'platform:captions.roroDescription',
         highlights: [
-          'Runs on the device, not in a data centre',
-          'Reads the documents that belong to your boat',
-          'Says plainly when it is not sure',
-          'Tuned on the vocabulary of vessels',
+          'platform:captions.roroHighlightDevice',
+          'platform:captions.roroHighlightDocuments',
+          'platform:captions.roroHighlightUncertain',
+          'platform:captions.roroHighlightVocabulary',
         ],
-        label: 'Roro',
-        summary: 'The language model that does the reading and the answering. The name is the Māori word for brain.',
+        label: 'platform:labels.markRoro',
+        summary: 'platform:captions.roroSummary',
         to: ROUTE_PATHS.roro,
       },
     ],
-    label: 'Solutions',
+    label: 'platform:labels.solutions',
     to: ROUTE_PATHS.solutions,
   },
 ];

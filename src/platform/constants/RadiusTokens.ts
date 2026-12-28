@@ -1,20 +1,22 @@
 // types
 import type { ValueToken } from '@/platform/types';
 
+/** Every usage is a translation key, read through t() on the brand page. */
+
 export const RADIUS_TOKENS: ValueToken[] = [
   {
     name: 'radius-sm',
-    usage: 'Inputs and small controls.',
+    usage: 'brand:captions.tokenRadiusSm',
     value: '6px',
   },
   {
     name: 'radius-md',
-    usage: "Cards and panels. Echoes the hull's rounded shoulders.",
+    usage: 'brand:captions.tokenRadiusMd',
     value: '14px',
   },
   {
     name: 'radius-full',
-    usage: 'Pills and round buttons. Echoes the nodes.',
+    usage: 'brand:captions.tokenRadiusFull',
     value: '999px',
   },
 ];

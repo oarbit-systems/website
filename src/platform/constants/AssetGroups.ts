@@ -5,18 +5,18 @@ import type { AssetGroup } from '@/platform/types';
  * The brand artwork, which lives in public/images/ because the pages reference
  * it by address rather than importing it. Nothing globs public/, so a file
  * added there has to be added here too, and this list is what the brand page
- * shows. The groups are how the kit is read, not how it is stored.
+ * shows. The groups are how the kit is read, not how it is stored, and every
+ * name and description is a translation key.
  */
 export const ASSET_GROUPS: AssetGroup[] = [
   {
-    description:
-      'The drawing that stands for Oarbit Systems. Use it large: at 240px or 60mm tall and up, below which its fine lines disappear.',
+    description: 'brand:captions.assetGroupBlueprint',
     files: ['oarbit-blueprint-navy-line.svg', 'oarbit-blueprint-solid.svg', 'oarbit-blueprint-white-line.svg'],
     ground: 'light',
-    name: 'Blueprint, the company mark',
+    name: 'brand:labels.assetGroupBlueprint',
   },
   {
-    description: 'Full colour, flat and mono, for white or very light grounds.',
+    description: 'brand:captions.assetGroupOarbitLight',
     files: [
       'oarbit-app-icon.svg',
       'oarbit-horizontal-flat.svg',
@@ -30,16 +30,16 @@ export const ASSET_GROUPS: AssetGroup[] = [
       'oarbit-wordmark-navy.svg',
     ],
     ground: 'light',
-    name: 'Oarbit, on light backgrounds',
+    name: 'brand:labels.assetGroupOarbitLight',
   },
   {
-    description: 'Reversed and mono white, for navy or another dark ground.',
+    description: 'brand:captions.assetGroupOarbitDark',
     files: ['oarbit-horizontal-reversed.svg', 'oarbit-mark-mono-white.svg', 'oarbit-mark-reversed.svg'],
     ground: 'dark',
-    name: 'Oarbit, on dark backgrounds',
+    name: 'brand:labels.assetGroupOarbitDark',
   },
   {
-    description: 'The same versions as Oarbit, for the model inside it.',
+    description: 'brand:captions.assetGroupRoroLight',
     files: [
       'roro-app-icon.svg',
       'roro-horizontal-flat.svg',
@@ -53,10 +53,10 @@ export const ASSET_GROUPS: AssetGroup[] = [
       'roro-wordmark-navy.svg',
     ],
     ground: 'light',
-    name: 'Roro, on light backgrounds',
+    name: 'brand:labels.assetGroupRoroLight',
   },
   {
-    description: 'Reversed and mono white, for navy or another dark ground.',
+    description: 'brand:captions.assetGroupRoroDark',
     files: [
       'roro-horizontal-mono-white.svg',
       'roro-horizontal-reversed.svg',
@@ -65,6 +65,6 @@ export const ASSET_GROUPS: AssetGroup[] = [
       'roro-stacked-reversed.svg',
     ],
     ground: 'dark',
-    name: 'Roro, on dark backgrounds',
+    name: 'brand:labels.assetGroupRoroDark',
   },
 ];

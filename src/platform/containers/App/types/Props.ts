@@ -1,7 +1,10 @@
+import type { i18n as I18n } from 'i18next';
+
 // types
 import type { Logger } from '@/platform/types';
 
 interface Props {
+  i18n: I18n;
   logger: Logger;
 }
 

@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuBuilding2, LuMail } from 'react-icons/lu';
 
 // components
@@ -15,33 +16,29 @@ import usePageMeta from '@/platform/hooks/usePageMeta';
 // styles
 import styles from './Page.module.css';
 
-const DESCRIPTION = 'Join the waiting list for Oarbit, or write to Oarbit Systems Ltd directly.';
-
 const Page: FC = () => {
-  usePageMeta('Contact', DESCRIPTION);
+  const { t } = useTranslation();
+
+  usePageMeta(t('contact:titles.page'), t('contact:captions.description'));
 
   return (
     <>
       <Hero
-        eyebrow="Contact"
-        lead="Oarbit is being built with owners who look after their own boats. Tell us about yours."
-        title="Get in touch"
+        eyebrow={t('contact:labels.eyebrow')}
+        lead={t('contact:captions.heroLead')}
+        title={t('contact:headings.hero')}
       />
 
-      <Section
-        lead="Leave an address and the kind of boat you keep, and we will write before Oarbit launches. Nothing else, and nobody else."
-        title="Join the waiting list"
-        tone="raised"
-      >
+      <Section lead={t('contact:captions.waitingListLead')} title={t('contact:headings.waitingList')} tone="raised">
         <WaitingListForm />
       </Section>
 
-      <Section lead="For anything the form does not cover, write to us directly." title="Write to us">
+      <Section lead={t('contact:captions.writeToUsLead')} title={t('contact:headings.writeToUs')}>
         <dl className={styles.details}>
           <div className={styles.detail}>
             <dt className={styles.term}>
               <LuMail aria-hidden="true" focusable="false" size={16} />
-              Email
+              {t('contact:labels.email')}
             </dt>
             <dd className={styles.value}>
               <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
@@ -51,7 +48,7 @@ const Page: FC = () => {
           <div className={styles.detail}>
             <dt className={styles.term}>
               <LuBuilding2 aria-hidden="true" focusable="false" size={16} />
-              Company
+              {t('contact:labels.company')}
             </dt>
             <dd className={styles.value}>{COMPANY.name}</dd>
           </div>

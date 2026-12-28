@@ -1,4 +1,5 @@
 import { type FC, type FormEvent, useId, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { LuChevronDown, LuCircleAlert } from 'react-icons/lu';
 
 // components
@@ -16,9 +17,15 @@ import type { Status } from './types';
 // utilities
 import { isEmailAddress } from './utilities';
 
-const BOAT_TYPES = ['Sailing yacht', 'Motor cruiser', 'Narrowboat', 'Something else'];
+const BOAT_TYPE_KEYS = [
+  'platform:labels.boatSailingYacht',
+  'platform:labels.boatMotorCruiser',
+  'platform:labels.boatNarrowboat',
+  'platform:labels.boatSomethingElse',
+];
 
 const WaitingListForm: FC = () => {
+  const { t } = useTranslation();
   const fieldId = useId();
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<Status>('idle');
@@ -45,7 +52,7 @@ const WaitingListForm: FC = () => {
     <form className={styles.root} noValidate onSubmit={onSubmit}>
       <div>
         <label className={styles.label} htmlFor={`${fieldId}-email`}>
-          Email
+          {t('platform:labels.email')}
         </label>
 
         <input
@@ -59,7 +66,7 @@ const WaitingListForm: FC = () => {
             setEmail(event.target.value);
             setStatus('idle');
           }}
-          placeholder="skipper@example.com"
+          placeholder={t('platform:placeholders.email')}
           type="email"
           value={email}
         />
@@ -68,14 +75,14 @@ const WaitingListForm: FC = () => {
         {status === 'invalid' && (
           <p className={styles.message} id={`${fieldId}-message`}>
             <LuCircleAlert aria-hidden="true" className={styles.errorIcon} focusable="false" size={16} />
-            Enter a full email address, like name@example.com
+            {t('platform:captions.emailInvalid')}
           </p>
         )}
       </div>
 
       <div>
         <label className={styles.label} htmlFor={`${fieldId}-boat`}>
-          Boat type
+          {t('platform:labels.boatType')}
         </label>
 
         {/*
@@ -85,8 +92,8 @@ const WaitingListForm: FC = () => {
          */}
         <div className={styles.control}>
           <select className={`${styles.field} ${styles.select}`} id={`${fieldId}-boat`} name="boat">
-            {BOAT_TYPES.map((type) => (
-              <option key={type}>{type}</option>
+            {BOAT_TYPE_KEYS.map((key) => (
+              <option key={key}>{t(key)}</option>
             ))}
           </select>
 
@@ -95,15 +102,16 @@ const WaitingListForm: FC = () => {
       </div>
 
       <div className={styles.submit}>
-        <Button type="submit">Join the waiting list</Button>
+        <Button type="submit">{t('platform:labels.joinWaitingList')}</Button>
       </div>
 
       <p aria-live="polite" className={styles.confirmation} role="status">
         {status === 'noted' && (
-          <>
-            The waiting list is not open yet, so nothing was sent. Email{' '}
-            <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> and we will put you on it by hand.
-          </>
+          <Trans
+            components={{ email: <a href={`mailto:${COMPANY.email}`} /> }}
+            i18nKey="platform:captions.waitingListClosed"
+            values={{ email: COMPANY.email }}
+          />
         )}
       </p>
     </form>

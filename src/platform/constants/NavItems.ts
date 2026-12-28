@@ -9,4 +9,4 @@ import type { NavItem } from '@/platform/types';
  * MENU_SECTIONS, and the brand kit is deliberately absent: it is a reference
  * for the people who make the material, reached from the footer.
  */
-export const NAV_ITEMS: NavItem[] = [{ label: 'Contact', to: ROUTE_PATHS.contact }];
+export const NAV_ITEMS: NavItem[] = [{ label: 'platform:labels.contact', to: ROUTE_PATHS.contact }];

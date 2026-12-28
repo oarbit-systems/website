@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, NavLink } from 'react-router';
 import { LuChevronDown, LuMenu, LuX } from 'react-icons/lu';
 
@@ -33,113 +34,122 @@ const Header: FC<Props> = ({
   onOpenMenu,
   onSelectColorScheme,
   onSetMenuSection,
-}) => (
-  <header
-    className={styles.root}
-    onKeyDown={(event) => event.key === 'Escape' && onSetMenuSection(null)}
-    onMouseLeave={() => onSetMenuSection(null)}
-  >
-    <div className={styles.bar}>
-      <Link aria-label="Oarbit Systems, home" className={styles.brand} onClick={onCloseMenu} to={ROUTE_PATHS.home}>
-        <CompanyMark />
-      </Link>
+}) => {
+  const { t } = useTranslation();
 
-      <nav aria-label="Main" className={styles.nav}>
-        {/*
-         * Each pane sits beside the button that opens it, so Tab moves from the
-         * trigger into the pane rather than past it to the next section. The
-         * pane is positioned against the masthead, not this wrapper.
-         */}
-        {MENU_SECTIONS.map((section) => (
-          <div className={styles.section} key={section.label}>
-            <button
-              aria-controls={toSectionId(section.label)}
-              aria-expanded={menuSection === section.label}
-              aria-haspopup="true"
-              className={[styles.link, styles.trigger, menuSection === section.label && styles.open]
-                .filter(Boolean)
-                .join(' ')}
-              onClick={() => onSetMenuSection(menuSection === section.label ? null : section.label)}
-              onMouseEnter={() => onSetMenuSection(section.label)}
-              type="button"
+  return (
+    <header
+      className={styles.root}
+      onKeyDown={(event) => event.key === 'Escape' && onSetMenuSection(null)}
+      onMouseLeave={() => onSetMenuSection(null)}
+    >
+      <div className={styles.bar}>
+        <Link
+          aria-label={t('platform:labels.home')}
+          className={styles.brand}
+          onClick={onCloseMenu}
+          to={ROUTE_PATHS.home}
+        >
+          <CompanyMark />
+        </Link>
+
+        <nav aria-label={t('platform:labels.mainNavigation')} className={styles.nav}>
+          {/*
+           * Each pane sits beside the button that opens it, so Tab moves from the
+           * trigger into the pane rather than past it to the next section. The
+           * pane is positioned against the masthead, not this wrapper.
+           */}
+          {MENU_SECTIONS.map((section) => (
+            <div className={styles.section} key={section.label}>
+              <button
+                aria-controls={toSectionId(section.label)}
+                aria-expanded={menuSection === section.label}
+                aria-haspopup="true"
+                className={[styles.link, styles.trigger, menuSection === section.label && styles.open]
+                  .filter(Boolean)
+                  .join(' ')}
+                onClick={() => onSetMenuSection(menuSection === section.label ? null : section.label)}
+                onMouseEnter={() => onSetMenuSection(section.label)}
+                type="button"
+              >
+                {t(section.label)}
+                <LuChevronDown aria-hidden="true" className={styles.chevron} focusable="false" size={16} />
+              </button>
+
+              {menuSection === section.label && (
+                <MegaMenu id={toSectionId(section.label)} onNavigate={() => onSetMenuSection(null)} section={section} />
+              )}
+            </div>
+          ))}
+
+          {NAV_ITEMS.map(({ label, to }) => (
+            <NavLink
+              className={({ isActive }) => [styles.link, isActive && styles.current].filter(Boolean).join(' ')}
+              key={to}
+              onFocus={() => onSetMenuSection(null)}
+              onMouseEnter={() => onSetMenuSection(null)}
+              to={to}
             >
-              {section.label}
-              <LuChevronDown aria-hidden="true" className={styles.chevron} focusable="false" size={16} />
-            </button>
+              {t(label)}
+            </NavLink>
+          ))}
+        </nav>
 
-            {menuSection === section.label && (
-              <MegaMenu id={toSectionId(section.label)} onNavigate={() => onSetMenuSection(null)} section={section} />
-            )}
-          </div>
-        ))}
+        <div className={styles.scheme}>
+          <ColorSchemeMenu colorScheme={colorScheme} onSelect={onSelectColorScheme} />
+        </div>
 
-        {NAV_ITEMS.map(({ label, to }) => (
-          <NavLink
-            className={({ isActive }) => [styles.link, isActive && styles.current].filter(Boolean).join(' ')}
-            key={to}
-            onFocus={() => onSetMenuSection(null)}
-            onMouseEnter={() => onSetMenuSection(null)}
-            to={to}
-          >
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-
-      <div className={styles.scheme}>
-        <ColorSchemeMenu colorScheme={colorScheme} onSelect={onSelectColorScheme} />
+        <button
+          aria-controls="main-menu"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? t('platform:labels.closeMenu') : t('platform:labels.openMenu')}
+          className={styles.burger}
+          onClick={() => (menuOpen ? onCloseMenu() : onOpenMenu())}
+          type="button"
+        >
+          {menuOpen ? (
+            <LuX aria-hidden="true" focusable="false" size={20} />
+          ) : (
+            <LuMenu aria-hidden="true" focusable="false" size={20} />
+          )}
+        </button>
       </div>
 
-      <button
-        aria-controls="main-menu"
-        aria-expanded={menuOpen}
-        aria-label={menuOpen ? 'Close the menu' : 'Open the menu'}
-        className={styles.burger}
-        onClick={() => (menuOpen ? onCloseMenu() : onOpenMenu())}
-        type="button"
-      >
-        {menuOpen ? (
-          <LuX aria-hidden="true" focusable="false" size={20} />
-        ) : (
-          <LuMenu aria-hidden="true" focusable="false" size={20} />
-        )}
-      </button>
-    </div>
+      <div className={[styles.drawer, menuOpen && styles.drawerOpen].filter(Boolean).join(' ')} id="main-menu">
+        <nav aria-label={t('platform:labels.mainNavigation')}>
+          {MENU_SECTIONS.map(({ items, label, to }) => (
+            <div className={styles.drawerGroup} key={label}>
+              <Link className={styles.drawerHeading} onClick={onCloseMenu} to={to}>
+                {t(label)}
+              </Link>
 
-    <div className={[styles.drawer, menuOpen && styles.drawerOpen].filter(Boolean).join(' ')} id="main-menu">
-      <nav aria-label="Main">
-        {MENU_SECTIONS.map(({ items, label, to }) => (
-          <div className={styles.drawerGroup} key={label}>
-            <Link className={styles.drawerHeading} onClick={onCloseMenu} to={to}>
-              {label}
-            </Link>
+              {items.map((item) => (
+                <NavLink className={styles.drawerLink} key={item.to} onClick={onCloseMenu} to={item.to}>
+                  <Logo brand={item.brand} height={22} variant="mark" />
 
-            {items.map((item) => (
-              <NavLink className={styles.drawerLink} key={item.to} onClick={onCloseMenu} to={item.to}>
-                <Logo brand={item.brand} height={22} variant="mark" />
+                  <span className={styles.drawerWords}>
+                    {t(item.label)}
+                    <span className={styles.drawerDescription}>{t(item.description)}</span>
+                  </span>
+                </NavLink>
+              ))}
+            </div>
+          ))}
 
-                <span className={styles.drawerWords}>
-                  {item.label}
-                  <span className={styles.drawerDescription}>{item.description}</span>
-                </span>
-              </NavLink>
-            ))}
-          </div>
-        ))}
+          {NAV_ITEMS.map(({ label, to }) => (
+            <NavLink className={styles.drawerHeading} key={to} onClick={onCloseMenu} to={to}>
+              {t(label)}
+            </NavLink>
+          ))}
+        </nav>
 
-        {NAV_ITEMS.map(({ label, to }) => (
-          <NavLink className={styles.drawerHeading} key={to} onClick={onCloseMenu} to={to}>
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-
-      <div className={styles.drawerScheme}>
-        <ColorSchemeMenu colorScheme={colorScheme} inline onSelect={onSelectColorScheme} />
+        <div className={styles.drawerScheme}>
+          <ColorSchemeMenu colorScheme={colorScheme} inline onSelect={onSelectColorScheme} />
+        </div>
       </div>
-    </div>
-  </header>
-);
+    </header>
+  );
+};
 
 Header.displayName = 'Header';
 

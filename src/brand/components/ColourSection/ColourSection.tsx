@@ -1,4 +1,5 @@
 import { type FC, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // components
 import Panel from '@/platform/components/Panel';
@@ -11,9 +12,10 @@ import { COLOR_TOKENS } from '@/platform/constants';
 import styles from './ColourSection.module.css';
 
 // types
+import type { TFunction } from 'i18next';
 import type { ColorToken } from '@/platform/types';
 
-const renderSwatches = (tokens: ColorToken[]): ReactNode => (
+const renderSwatches = (tokens: ColorToken[], t: TFunction): ReactNode => (
   <ul className={styles.grid}>
     {tokens.map(({ name, usage, value }) => (
       <li className={styles.swatch} key={name}>
@@ -27,30 +29,34 @@ const renderSwatches = (tokens: ColorToken[]): ReactNode => (
             {value.light}
             {value.dark ? ` · dark ${value.dark}` : ''}
           </p>
-          <p className={styles.usage}>{usage}</p>
+          <p className={styles.usage}>{t(usage)}</p>
         </div>
       </li>
     ))}
   </ul>
 );
 
-const ColourSection: FC = () => (
-  <Section
-    divider
-    id="colour"
-    lead="Navy and ocean carry the brand. Orange is the signal colour: one thing per view, and it takes navy text, never white. Put navy text on orange and amber, and use accent-text for small orange text."
-    size="title"
-    title="Colour"
-  >
-    <Panel note="The same value in both themes." title="Brand">
-      {renderSwatches(COLOR_TOKENS.filter(({ value }) => !value.dark))}
-    </Panel>
+const ColourSection: FC = () => {
+  const { t } = useTranslation();
 
-    <Panel note="One value per theme. Use the switch in the masthead to see them move." title="Interface">
-      {renderSwatches(COLOR_TOKENS.filter(({ value }) => value.dark))}
-    </Panel>
-  </Section>
-);
+  return (
+    <Section divider id="colour" lead={t('brand:captions.colourLead')} size="title" title={t('brand:headings.colour')}>
+      <Panel note={t('brand:captions.colourBrandNote')} title={t('brand:headings.colourBrand')}>
+        {renderSwatches(
+          COLOR_TOKENS.filter(({ value }) => !value.dark),
+          t
+        )}
+      </Panel>
+
+      <Panel note={t('brand:captions.colourInterfaceNote')} title={t('brand:headings.colourInterface')}>
+        {renderSwatches(
+          COLOR_TOKENS.filter(({ value }) => value.dark),
+          t
+        )}
+      </Panel>
+    </Section>
+  );
+};
 
 ColourSection.displayName = 'ColourSection';
 
