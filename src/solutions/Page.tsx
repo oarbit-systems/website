@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // components
 import Button from '@/platform/components/Button';
@@ -15,25 +16,24 @@ import usePageMeta from '@/platform/hooks/usePageMeta';
 // styles
 import styles from './Page.module.css';
 
-const DESCRIPTION =
-  'The intelligence Oarbit Systems builds: Roro, the model that reads a boat’s documents and answers from them.';
-
 const Page: FC = () => {
-  usePageMeta('Solutions', DESCRIPTION);
+  const { t } = useTranslation();
+
+  usePageMeta(t('solutions:titles.page'), t('solutions:captions.description'));
 
   const section = MENU_SECTIONS.find(({ to }) => to === ROUTE_PATHS.solutions);
 
   return (
     <>
       <Hero
-        eyebrow="Solutions"
-        lead="The parts that do the thinking. They reach a boat owner through a product, and they are built to be put to work in more than one."
-        title="The intelligence underneath"
+        eyebrow={t('solutions:labels.eyebrow')}
+        lead={t('solutions:captions.heroLead')}
+        title={t('solutions:headings.hero')}
       />
 
       <Section
-        lead="Roro is the building block everything we make is assembled from. It reads, it answers, and it says where the answer came from."
-        title="What we build with"
+        lead={t('solutions:captions.whatWeBuildWithLead')}
+        title={t('solutions:headings.whatWeBuildWith')}
         tone="raised"
       >
         <div className={styles.grid}>
@@ -41,15 +41,15 @@ const Page: FC = () => {
             <Card
               key={to}
               logo={brand}
-              linkLabel={`${label} in detail`}
+              linkLabel={t('platform:labels.itemInDetail', { label: t(label) })}
               linkTo={to}
-              title={`${label} — ${description}`}
+              title={t('solutions:labels.itemTitle', { description: t(description), label: t(label) })}
             >
-              <p>{summary}</p>
+              <p>{t(summary)}</p>
 
               <ul className={styles.highlights}>
                 {highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
+                  <li key={highlight}>{t(highlight)}</li>
                 ))}
               </ul>
             </Card>
@@ -57,18 +57,14 @@ const Page: FC = () => {
         </div>
       </Section>
 
-      <Section
-        lead="Roro reaches people through Oarbit. If that is the thing you want, the waiting list is the way in."
-        title="Get early access"
-        tone="navy"
-      >
+      <Section lead={t('solutions:captions.earlyAccessLead')} title={t('solutions:headings.earlyAccess')} tone="navy">
         <div className={styles.actions}>
           <Button to={ROUTE_PATHS.contact} variant="onNavy">
-            Join the waiting list
+            {t('platform:labels.joinWaitingList')}
           </Button>
 
           <Button to={ROUTE_PATHS.oarbit} variant="ghost">
-            See the assistant
+            {t('platform:labels.seeTheAssistant')}
           </Button>
         </div>
       </Section>

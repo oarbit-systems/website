@@ -1,4 +1,5 @@
 import { type FC, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuMonitor, LuMoon, LuSun } from 'react-icons/lu';
 
 // enums
@@ -17,6 +18,12 @@ const ICONS: Record<ColorSchemeEnum, IconType> = {
   [ColorSchemeEnum.System]: LuMonitor,
 };
 
+const LABEL_KEYS: Record<ColorSchemeEnum, string> = {
+  [ColorSchemeEnum.Dark]: 'platform:labels.schemeDark',
+  [ColorSchemeEnum.Light]: 'platform:labels.schemeLight',
+  [ColorSchemeEnum.System]: 'platform:labels.schemeSystem',
+};
+
 const OPTIONS = [ColorSchemeEnum.System, ColorSchemeEnum.Light, ColorSchemeEnum.Dark];
 
 /**
@@ -25,6 +32,7 @@ const OPTIONS = [ColorSchemeEnum.System, ColorSchemeEnum.Light, ColorSchemeEnum.
  * for the foot of the drawer; otherwise an icon that opens a short menu.
  */
 const ColorSchemeMenu: FC<Props> = ({ colorScheme, inline = false, onSelect }) => {
+  const { t } = useTranslation();
   const [isOpen, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const Current = ICONS[colorScheme];
@@ -51,7 +59,7 @@ const ColorSchemeMenu: FC<Props> = ({ colorScheme, inline = false, onSelect }) =
 
   if (inline) {
     return (
-      <div aria-label="Colour scheme" className={styles.inline} role="radiogroup">
+      <div aria-label={t('platform:labels.colorScheme')} className={styles.inline} role="radiogroup">
         {OPTIONS.map((option) => {
           const Icon = ICONS[option];
 
@@ -67,7 +75,7 @@ const ColorSchemeMenu: FC<Props> = ({ colorScheme, inline = false, onSelect }) =
               type="button"
             >
               <Icon aria-hidden="true" focusable="false" size={18} />
-              {option}
+              {t(LABEL_KEYS[option])}
             </button>
           );
         })}
@@ -80,7 +88,7 @@ const ColorSchemeMenu: FC<Props> = ({ colorScheme, inline = false, onSelect }) =
       <button
         aria-expanded={isOpen}
         aria-haspopup="menu"
-        aria-label={`Colour scheme: ${colorScheme.toLowerCase()}`}
+        aria-label={t('platform:labels.colorSchemeCurrent', { scheme: t(LABEL_KEYS[colorScheme]).toLowerCase() })}
         className={styles.trigger}
         onClick={() => setOpen((current) => !current)}
         type="button"
@@ -106,7 +114,7 @@ const ColorSchemeMenu: FC<Props> = ({ colorScheme, inline = false, onSelect }) =
                 type="button"
               >
                 <Icon aria-hidden="true" focusable="false" size={18} />
-                {option}
+                {t(LABEL_KEYS[option])}
               </button>
             );
           })}

@@ -1,35 +1,37 @@
 // types
 import type { ValueToken } from '@/platform/types';
 
+/** Every usage is a translation key, read through t() on the brand page. */
+
 export const LAYOUT_TOKENS: ValueToken[] = [
   {
     name: 'content-max',
-    usage: 'Widest the page content gets.',
+    usage: 'brand:captions.tokenContentMax',
     value: '1200px',
   },
   {
     name: 'text-max',
-    usage: 'Widest a block of reading text gets, about 70 characters.',
+    usage: 'brand:captions.tokenTextMax',
     value: '680px',
   },
   {
     name: 'gutter',
-    usage: 'Gap between grid columns. 16px below 640px.',
+    usage: 'brand:captions.tokenGutter',
     value: '24px',
   },
   {
     name: 'bp-sm',
-    usage: 'Phone to tablet. One column below this.',
+    usage: 'brand:captions.tokenBpSm',
     value: '640px',
   },
   {
     name: 'bp-md',
-    usage: 'Tablet to desktop. Navigation collapses below this.',
+    usage: 'brand:captions.tokenBpMd',
     value: '960px',
   },
   {
     name: 'bp-lg',
-    usage: 'Large desktop.',
+    usage: 'brand:captions.tokenBpLg',
     value: '1280px',
   },
 ];

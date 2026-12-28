@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 // components
@@ -20,71 +21,42 @@ import usePageMeta from '@/platform/hooks/usePageMeta';
 // styles
 import styles from './Page.module.css';
 
-const DESCRIPTION =
-  'Roro is the language model inside Oarbit. It runs on the device on board, reads the boat’s own documents and names the source of every answer.';
-
 const Page: FC = () => {
-  usePageMeta('Roro', DESCRIPTION);
+  const { t } = useTranslation();
+
+  usePageMeta(t('roro:titles.page'), t('roro:captions.description'));
 
   return (
     <>
-      <Hero
-        eyebrow="Solutions"
-        lead="Roro is the language model that powers Oarbit. The name is the Māori word for brain."
-        title="Roro, the model inside Oarbit"
-      />
+      <Hero eyebrow={t('roro:labels.eyebrow')} lead={t('roro:captions.heroLead')} title={t('roro:headings.hero')} />
 
-      <Section
-        lead="Roro is not a product you can buy. It is the part of Oarbit that does the reading and the answering, and it is built for one job rather than all of them."
-        title="What Roro is"
-        tone="raised"
-      >
+      <Section lead={t('roro:captions.whatRoroIsLead')} title={t('roro:headings.whatRoroIs')} tone="raised">
         <div className={styles.points}>
-          <Card icon={GlyphEnum.Offline} title="It runs on board">
-            <p>
-              Roro runs on the device itself, not in a data centre you need a signal to reach. That is the whole reason
-              Oarbit still answers at anchor.
-            </p>
+          <Card icon={GlyphEnum.Offline} title={t('roro:headings.pointOnBoard')}>
+            <p>{t('roro:captions.pointOnBoard')}</p>
           </Card>
 
-          <Card icon={GlyphEnum.Book} title="It reads your documents">
-            <p>
-              Roro answers from the manuals, handbooks and logs that belong to your boat. Your documents stay yours;
-              they are not a general model’s training data.
-            </p>
+          <Card icon={GlyphEnum.Book} title={t('roro:headings.pointDocuments')}>
+            <p>{t('roro:captions.pointDocuments')}</p>
           </Card>
 
-          <Card icon={GlyphEnum.Source} title="It shows its working">
-            <p>
-              An answer carries the manual and page it came from, so it can be checked. When the documents do not cover
-              a question, Roro says so rather than filling the gap.
-            </p>
+          <Card icon={GlyphEnum.Source} title={t('roro:headings.pointSource')}>
+            <p>{t('roro:captions.pointSource')}</p>
           </Card>
 
-          <Card icon={GlyphEnum.Chip} title="It speaks the boat’s language">
-            <p>
-              Seacock, stuffing box, shore power, anode. Roro is tuned on the vocabulary of vessels and their equipment,
-              and explains the rare words rather than assuming them.
-            </p>
+          <Card icon={GlyphEnum.Chip} title={t('roro:headings.pointLanguage')}>
+            <p>{t('roro:captions.pointLanguage')}</p>
           </Card>
         </div>
       </Section>
 
-      <Section
-        lead="Oarbit is the product and Roro is the technology inside it. On anything a boat owner sees, Oarbit leads."
-        title="Where you will see the name"
-      >
+      <Section lead={t('roro:captions.namingLead')} title={t('roro:headings.naming')}>
         <div className={styles.naming}>
           <div className={styles.prose}>
-            <p>
-              Roro appears where the model itself is the subject: technical documents, model cards, release notes and
-              developer material. It is never a second product alongside Oarbit, and the two marks are never joined into
-              one lockup.
-            </p>
+            <p>{t('roro:captions.namingProse')}</p>
 
             <p>
-              The rules for using both marks together, and everything else about how Oarbit is drawn and written, are in
-              the <Link to={ROUTE_PATHS.brand}>brand kit</Link>.
+              <Trans components={{ brand: <Link to={ROUTE_PATHS.brand} /> }} i18nKey="roro:captions.namingBrandKit" />
             </p>
           </div>
 
@@ -96,18 +68,14 @@ const Page: FC = () => {
         </div>
       </Section>
 
-      <Section
-        lead="Roro reaches people through Oarbit. If that is the thing you want, the waiting list is the way in."
-        title="Get early access"
-        tone="navy"
-      >
+      <Section lead={t('roro:captions.earlyAccessLead')} title={t('roro:headings.earlyAccess')} tone="navy">
         <div className={styles.actions}>
           <Button to={ROUTE_PATHS.contact} variant="onNavy">
-            Join the waiting list
+            {t('platform:labels.joinWaitingList')}
           </Button>
 
           <Button to={ROUTE_PATHS.solutions} variant="ghost">
-            See the assistant
+            {t('platform:labels.seeTheAssistant')}
           </Button>
         </div>
       </Section>

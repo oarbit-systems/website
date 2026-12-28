@@ -9,6 +9,9 @@ import {
   TYPE_GROUPS,
 } from '@/platform/constants';
 
+// types
+import type { TFunction } from 'i18next';
+
 // utilities
 import { declareSmallTypeStyle, declareToken, declareTypeStyle, declareValueTokens } from './utilities';
 
@@ -16,13 +19,14 @@ import { declareSmallTypeStyle, declareToken, declareTypeStyle, declareValueToke
  * The single source of the brand's custom properties. The site renders this
  * into a style element and the brand page offers the same text to copy, so what
  * the pages draw with and what a consumer pastes can never drift apart.
+ * @param {TFunction} t - reads the usage notes, which the constants hold as translation keys.
  * @returns {string} the tokens as a stylesheet.
  */
-const createTokensCss = (): string => {
+const createTokensCss = (t: TFunction): string => {
   const base = [
-    ...declareValueTokens(SPACING_TOKENS),
-    ...declareValueTokens(RADIUS_TOKENS),
-    ...declareValueTokens(LAYOUT_TOKENS),
+    ...declareValueTokens(SPACING_TOKENS, t),
+    ...declareValueTokens(RADIUS_TOKENS, t),
+    ...declareValueTokens(LAYOUT_TOKENS, t),
     ...Object.entries(FONT_FAMILIES).map(([name, value]) => declareToken(`font-${name}`, value)),
     /*
      * A brand colour holds one value in both themes, so it belongs with the
@@ -30,9 +34,9 @@ const createTokensCss = (): string => {
      * label on a navy band would lose its colour the moment the theme changed.
      */
     ...COLOR_TOKENS.filter(({ value }) => !value.dark).map(({ name, usage, value }) =>
-      declareToken(name, (value.light ?? '').toLowerCase(), usage)
+      declareToken(name, (value.light ?? '').toLowerCase(), t(usage))
     ),
-    ...TYPE_GROUPS.flatMap(({ family, styles }) => styles.flatMap((style) => declareTypeStyle(family, style))),
+    ...TYPE_GROUPS.flatMap(({ family, styles }) => styles.flatMap((style) => declareTypeStyle(family, style, t))),
   ];
 
   const small = TYPE_GROUPS.flatMap(({ family, styles }) =>
@@ -41,9 +45,9 @@ const createTokensCss = (): string => {
 
   const light = [
     ...COLOR_TOKENS.filter(({ value }) => value.dark).map(({ name, usage, value }) =>
-      declareToken(name, (value.light ?? '').toLowerCase(), usage)
+      declareToken(name, (value.light ?? '').toLowerCase(), t(usage))
     ),
-    ...declareValueTokens(SHADOW_TOKENS),
+    ...declareValueTokens(SHADOW_TOKENS, t),
   ];
 
   const dark = COLOR_TOKENS.filter(({ value }) => value.dark).map(({ name, value }) =>

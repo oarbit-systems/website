@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // components
 import Button from '@/platform/components/Button';
@@ -10,18 +11,15 @@ import { ROUTE_PATHS } from '@/platform/constants';
 // hooks
 import usePageMeta from '@/platform/hooks/usePageMeta';
 
-const DESCRIPTION = 'That page is not here.';
-
 const Page: FC = () => {
-  usePageMeta('Page not found', DESCRIPTION);
+  const { t } = useTranslation();
+
+  usePageMeta(t('notFound:titles.page'), t('notFound:captions.description'));
 
   return (
-    <Hero
-      lead="The address you followed is not part of this site. The pages above will get you back on course."
-      title="Off the chart"
-    >
+    <Hero lead={t('notFound:captions.heroLead')} title={t('notFound:headings.hero')}>
       <Button to={ROUTE_PATHS.home} variant="onNavy">
-        Back to the home page
+        {t('platform:labels.backToHome')}
       </Button>
     </Hero>
   );

@@ -1,4 +1,5 @@
 import { type FC, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
 
 // components
@@ -16,6 +17,7 @@ import styles from './SiteLayout.module.css';
  * store, so the header and footer below it stay lazy and take props.
  */
 const SiteLayout: FC = () => {
+  const { t } = useTranslation();
   const { hash, pathname } = useLocation();
   const closeMenu = useStore((state) => state.closeMenu);
   const colorScheme = useStore((state) => state.colorScheme);
@@ -56,7 +58,7 @@ const SiteLayout: FC = () => {
   return (
     <div className={styles.root}>
       <a className={styles.skip} href="#main">
-        Skip to content
+        {t('platform:labels.skipToContent')}
       </a>
 
       <Header

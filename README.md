@@ -94,9 +94,14 @@ A static single page application: a handful of separate pages for the product, t
 │   │   │   ├── createApplicationSlice/
 │   │   │   ├── createLayoutSlice/
 │   │   │   └── createThemeSlice/
+│   │   ├── translations/     <-- the strings more than one page uses
 │   │   ├── types/
 │   │   └── utilities/        <-- createStore, createLogger, the token builders
 │   ├── products/             <-- /products, the overview
+│   │   ├── translations/     <-- the page's own strings, the "products" namespace
+│   │   ├── index.ts
+│   │   ├── Page.module.css
+│   │   └── Page.tsx
 │   ├── roro/                 <-- /solutions/roro, the model inside Oarbit
 │   ├── solutions/            <-- /solutions, the overview
 │   ├── global.css            <-- the reset and element defaults, nothing else

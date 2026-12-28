@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // components
 import Caption from '@/platform/components/Caption';
@@ -11,18 +12,18 @@ import readAsset from '@/platform/utilities/readAsset';
 
 const VERSIONS = [
   {
-    caption: 'Full colour, on white and light grounds',
+    caption: 'brand:captions.logoFullColour',
     file: 'oarbit-horizontal-full-colour.svg',
     ground: 'light',
   },
   {
-    caption: 'Reversed, on navy and dark grounds',
+    caption: 'brand:captions.logoReversed',
     file: 'oarbit-horizontal-reversed.svg',
     ground: 'dark',
   },
-  { caption: 'Flat, two solid colours', directory: 'logos', file: 'oarbit-horizontal-flat.svg', ground: 'light' },
+  { caption: 'brand:captions.logoFlat', directory: 'logos', file: 'oarbit-horizontal-flat.svg', ground: 'light' },
   {
-    caption: 'Mono, for one-colour print and engraving',
+    caption: 'brand:captions.logoMono',
     file: 'oarbit-horizontal-mono-navy.svg',
     ground: 'light',
   },
@@ -31,62 +32,66 @@ const VERSIONS = [
 /** The mark at its four reference sizes. 24px is the minimum. */
 const SIZES = [96, 64, 40, 24];
 
-const LogoPanel: FC = () => (
-  <div className={styles.root}>
-    <div className={styles.row}>
-      {VERSIONS.map(({ caption, file, ground }) => (
-        <div key={file}>
-          <div className={`${styles.tile} ${ground === 'dark' ? styles.dark : styles.light}`}>
-            <img alt={caption} className={styles.art} src={readAsset(file)} />
+const LogoPanel: FC = () => {
+  const { t } = useTranslation();
+
+  return (
+    <div className={styles.root}>
+      <div className={styles.row}>
+        {VERSIONS.map(({ caption, file, ground }) => (
+          <div key={file}>
+            <div className={`${styles.tile} ${ground === 'dark' ? styles.dark : styles.light}`}>
+              <img alt={t(caption)} className={styles.art} src={readAsset(file)} />
+            </div>
+
+            <Caption>{t(caption)}</Caption>
+          </div>
+        ))}
+
+        <div>
+          <div className={`${styles.tile} ${styles.light}`}>
+            <img
+              alt={t('brand:labels.stacked')}
+              className={`${styles.art} ${styles.stacked}`}
+              src={readAsset('oarbit-stacked-full-colour.svg')}
+            />
           </div>
 
-          <Caption>{caption}</Caption>
+          <Caption>{t('brand:labels.stacked')}</Caption>
         </div>
-      ))}
+      </div>
 
       <div>
-        <div className={`${styles.tile} ${styles.light}`}>
-          <img
-            alt="Stacked"
-            className={`${styles.art} ${styles.stacked}`}
-            src={readAsset('oarbit-stacked-full-colour.svg')}
-          />
+        <div className={styles.clearSpace}>
+          <div className={styles.clearSpaceInner}>
+            <img
+              alt={t('brand:labels.markClearSpace')}
+              className={styles.art}
+              src={readAsset('oarbit-mark-full-colour.svg')}
+            />
+          </div>
         </div>
 
-        <Caption>Stacked</Caption>
+        <Caption>{t('brand:captions.logoClearSpace')}</Caption>
       </div>
-    </div>
 
-    <div>
-      <div className={styles.clearSpace}>
-        <div className={styles.clearSpaceInner}>
-          <img
-            alt="Clear space around the mark"
-            className={styles.art}
-            src={readAsset('oarbit-mark-full-colour.svg')}
-          />
+      <div>
+        <div className={styles.sizes}>
+          {SIZES.map((size) => (
+            <img
+              alt={t('brand:labels.markAtSize', { size })}
+              key={size}
+              src={readAsset('oarbit-mark-full-colour.svg')}
+              style={{ height: size }}
+            />
+          ))}
         </div>
+
+        <Caption>{t('brand:captions.logoSizes')}</Caption>
       </div>
-
-      <Caption>Clear space: one orange node on every side, a fifth of the mark’s height.</Caption>
     </div>
-
-    <div>
-      <div className={styles.sizes}>
-        {SIZES.map((size) => (
-          <img
-            alt={`The mark at ${size} pixels`}
-            key={size}
-            src={readAsset('oarbit-mark-full-colour.svg')}
-            style={{ height: size }}
-          />
-        ))}
-      </div>
-
-      <Caption>Mark at 96, 64, 40 and 24px. 24px is the minimum on screen.</Caption>
-    </div>
-  </div>
-);
+  );
+};
 
 LogoPanel.displayName = 'LogoPanel';
 

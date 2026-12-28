@@ -1,4 +1,5 @@
 import { type FC, useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LuCheck, LuCopy } from 'react-icons/lu';
 
 // styles
@@ -11,6 +12,7 @@ import type { Props } from './types';
 import { copyText } from './utilities';
 
 const CodeBlock: FC<Props> = ({ code, filename }) => {
+  const { t } = useTranslation();
   const [status, setStatus] = useState<'copied' | 'failed' | 'idle'>('idle');
   const onCopyClick = useCallback(async () => {
     setStatus((await copyText(code)) ? 'copied' : 'failed');
@@ -34,9 +36,9 @@ const CodeBlock: FC<Props> = ({ code, filename }) => {
         <button className={styles.button} onClick={() => void onCopyClick()} type="button">
           {status === 'copied' && <LuCheck aria-hidden="true" focusable="false" size={14} />}
           {status !== 'copied' && <LuCopy aria-hidden="true" focusable="false" size={14} />}
-          {status === 'copied' && 'Copied'}
-          {status === 'failed' && 'Press Ctrl+C'}
-          {status === 'idle' && 'Copy'}
+          {status === 'copied' && t('platform:labels.copySucceeded')}
+          {status === 'failed' && t('platform:labels.copyFailed')}
+          {status === 'idle' && t('platform:labels.copy')}
         </button>
       </div>
 
@@ -45,7 +47,7 @@ const CodeBlock: FC<Props> = ({ code, filename }) => {
       </pre>
 
       <span aria-live="polite" className={styles.status} role="status">
-        {status === 'copied' ? `${filename} copied to the clipboard` : ''}
+        {status === 'copied' ? t('platform:captions.codeCopied', { filename }) : ''}
       </span>
     </div>
   );

@@ -1,4 +1,5 @@
 import { type FC } from 'react';
+import { useTranslation } from 'react-i18next';
 
 // components
 import Button from '@/platform/components/Button';
@@ -18,92 +19,65 @@ import usePageMeta from '@/platform/hooks/usePageMeta';
 // styles
 import styles from './Page.module.css';
 
-const DESCRIPTION =
-  'Oarbit is an on-board assistant that answers from your vessel’s own manuals and maintenance log, even far from signal.';
-
 const Page: FC = () => {
-  usePageMeta('Oarbit', DESCRIPTION);
+  const { t } = useTranslation();
+
+  usePageMeta(t('home:titles.page'), t('home:captions.description'));
 
   return (
     <>
-      <Hero
-        illustration
-        lead="Oarbit answers from your vessel’s own manuals and maintenance log, at the chart table, even far from signal."
-        size="home"
-        title="Know your boat"
-      >
+      <Hero illustration lead={t('home:captions.heroLead')} size="home" title={t('home:headings.hero')}>
         <Button to={ROUTE_PATHS.contact} variant="onNavy">
-          Get early access
+          {t('platform:labels.getEarlyAccess')}
         </Button>
 
         <Button to={ROUTE_PATHS.solutions} variant="ghost">
-          See the assistant
+          {t('platform:labels.seeTheAssistant')}
         </Button>
       </Hero>
 
-      <Section
-        lead="Oarbit Systems builds the assistant that goes on board and the intelligence that answers through it."
-        title="What we build"
-        tone="raised"
-      >
+      <Section lead={t('home:captions.whatWeBuildLead')} title={t('home:headings.whatWeBuild')} tone="raised">
         <div className={styles.pair}>
           <Card
-            linkLabel="See the assistant"
+            linkLabel={t('platform:labels.seeTheAssistant')}
             linkTo={ROUTE_PATHS.oarbit}
             logo={BrandEnum.Oarbit}
-            title="Oarbit, the on-board assistant"
+            title={t('home:headings.oarbit')}
           >
-            <p>
-              A device that lives on the boat. Ask it a question in plain words and it answers from your own engine and
-              equipment manuals, and from the log of what has already been done.
-            </p>
+            <p>{t('home:captions.whatWeBuildOarbit')}</p>
           </Card>
 
-          <Card linkLabel="Read about Roro" linkTo={ROUTE_PATHS.roro} logo={BrandEnum.Roro} title="The intelligence">
-            <p>
-              Every answer comes from Roro, the model we build ourselves. It runs on the device on board, which is why
-              the assistant keeps working when the signal does not.
-            </p>
+          <Card
+            linkLabel={t('platform:labels.readAboutRoro')}
+            linkTo={ROUTE_PATHS.roro}
+            logo={BrandEnum.Roro}
+            title={t('home:headings.intelligence')}
+          >
+            <p>{t('home:captions.whatWeBuildIntelligence')}</p>
           </Card>
         </div>
       </Section>
 
-      <Section
-        lead="The same three steps, whether you are alongside with a laptop open or hove to with wet hands."
-        title="How it works on board"
-      >
+      <Section lead={t('home:captions.howItWorksLead')} title={t('home:headings.howItWorks')}>
         <div className={styles.steps}>
-          <Card eyebrow="Step 1" title="Ask in plain words">
-            <p>
-              Ask the way you would ask an experienced crew member. Oarbit uses the boat’s own words — seacock, bilge,
-              shore power — and explains the rare ones.
-            </p>
+          <Card eyebrow={t('home:labels.stepOne')} title={t('home:headings.stepAsk')}>
+            <p>{t('home:captions.stepAsk')}</p>
           </Card>
 
-          <Card eyebrow="Step 2" title="Read the answer, and where it came from">
-            <p>
-              Oarbit says what to do first, then why, and names the manual and page the answer came from. When it is not
-              sure, it says so plainly.
-            </p>
+          <Card eyebrow={t('home:labels.stepTwo')} title={t('home:headings.stepRead')}>
+            <p>{t('home:captions.stepRead')}</p>
           </Card>
 
-          <Card eyebrow="Step 3" title="Log what you fixed">
-            <p>
-              Every job goes into the maintenance log, ready for the next survey, the insurer, or whoever owns the boat
-              after you.
-            </p>
+          <Card eyebrow={t('home:labels.stepThree')} title={t('home:headings.stepLog')}>
+            <p>{t('home:captions.stepLog')}</p>
           </Card>
         </div>
       </Section>
 
-      <Section
-        lead="Oarbit is still being built, with owners who look after their own boats. Leave an address and we will write before it launches."
-        title="Get early access"
-        tone="navy"
-      >
+      <Section lead={t('home:captions.earlyAccessLead')} title={t('home:headings.earlyAccess')} tone="navy">
         <div>
           <Button to={ROUTE_PATHS.contact} variant="onNavy">
-            Join the waiting list
+            {t('platform:labels.joinWaitingList')}
           </Button>
         </div>
       </Section>
