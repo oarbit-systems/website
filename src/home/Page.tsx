@@ -6,6 +6,7 @@ import Button from '@/platform/components/Button';
 import Card from '@/platform/components/Card';
 import Hero from '@/platform/components/Hero';
 import Section from '@/platform/components/Section';
+import VesselDiagram from './components/VesselDiagram';
 
 // enums
 import { BrandEnum } from '@/platform/enums';
@@ -58,7 +59,11 @@ const Page: FC = () => {
         </div>
       </Section>
 
-      <Section lead={t('home:captions.howItWorksLead')} title={t('home:headings.howItWorks')}>
+      <Section id="systems" lead={t('home:captions.systemsLead')} title={t('home:headings.systems')}>
+        <VesselDiagram />
+      </Section>
+
+      <Section lead={t('home:captions.howItWorksLead')} title={t('home:headings.howItWorks')} tone="raised">
         <div className={styles.steps}>
           <Card eyebrow={t('home:labels.stepOne')} title={t('home:headings.stepAsk')}>
             <p>{t('home:captions.stepAsk')}</p>

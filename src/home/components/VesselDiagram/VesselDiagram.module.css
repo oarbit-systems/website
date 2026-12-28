@@ -1,0 +1,19 @@
+/*
+ * The drawing is given the room the blueprint asks for, and a ground of its
+ * own so the faint lattice inside the hull has something to sit against.
+ */
+.canvas {
+  aspect-ratio: 16 / 9;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  display: block;
+  max-height: 520px;
+  width: 100%;
+}
+
+@media (max-width: 639px) {
+  .canvas {
+    aspect-ratio: 4 / 3;
+  }
+}

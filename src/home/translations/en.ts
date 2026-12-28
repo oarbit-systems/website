@@ -16,6 +16,10 @@ export default {
       'Every job goes into the maintenance log, ready for the next survey, the insurer, or whoever owns the boat after you.',
     stepRead:
       'Oarbit says what to do first, then why, and names the manual and page the answer came from. When it is not sure, it says so plainly.',
+    systemsLead:
+      'Oarbit holds the manual for every part of your boat, and the record of what has already been done to it.',
+    vesselDiagram:
+      'A wireframe drawing of a sailing yacht, turning slowly, with the systems on board marked and lighting in turn.',
     whatWeBuildIntelligence:
       'Every answer comes from Roro, the model we build ourselves. It runs on the device on board, which is why the assistant keeps working when the signal does not.',
     whatWeBuildLead:
@@ -32,6 +36,7 @@ export default {
     stepAsk: 'Ask in plain words',
     stepLog: 'Log what you fixed',
     stepRead: 'Read the answer, and where it came from',
+    systems: 'Every system on board',
     whatWeBuild: 'What we build',
   },
   labels: {
