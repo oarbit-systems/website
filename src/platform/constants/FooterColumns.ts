@@ -10,11 +10,11 @@ import type { NavColumn } from '@/platform/types';
  */
 export const FOOTER_COLUMNS: NavColumn[] = [
   {
-    items: [{ label: 'platform:labels.footerOarbit', to: ROUTE_PATHS.oarbit }],
+    items: [{ label: 'platform:labels.markOarbit', to: ROUTE_PATHS.oarbit }],
     name: 'platform:labels.products',
   },
   {
-    items: [{ label: 'platform:labels.footerRoro', to: ROUTE_PATHS.roro }],
+    items: [{ label: 'platform:labels.markRoro', to: ROUTE_PATHS.roro }],
     name: 'platform:labels.solutions',
   },
   {

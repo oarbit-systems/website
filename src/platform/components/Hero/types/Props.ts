@@ -6,6 +6,7 @@ interface Props {
   children?: ReactNode;
   /** A short mark above the title, for the part of the site this page sits in. */
   eyebrow?: string;
+  /** The paragraph under the title. */
   lead: string;
   /** The blueprint, shown large as the guidelines ask. Off on inside pages. */
   illustration?: boolean;

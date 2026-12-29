@@ -1,0 +1,33 @@
+/*
+ * The drawing is given the room the blueprint asks for, and a ground of its
+ * own so the faint lattice inside the hull has something to sit against.
+ *
+ * The panel is kept close to the proportions of the vessel and its rig — half
+ * as tall again as it is wide — and sized by its width rather than capped by
+ * its height. Capped, the panel grows wider than the drawing in it and leaves
+ * the boat small in the middle of an empty field.
+ */
+.canvas {
+  aspect-ratio: 3 / 2;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  /* The reader can take hold of the drawing and turn it. */
+  cursor: grab;
+  display: block;
+  margin: 0 auto;
+  max-width: 900px;
+  /* A sideways drag turns the vessel; an up and down one still scrolls the page. */
+  touch-action: pan-y;
+  width: 100%;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 639px) {
+  .canvas {
+    aspect-ratio: 4 / 3;
+  }
+}

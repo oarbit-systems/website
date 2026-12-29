@@ -21,10 +21,24 @@
   width: var(--space-12);
 }
 
-/* The logo keeps its own clear space rather than sitting in a tinted disc. */
-.logo {
+/* The mark keeps its own clear space rather than sitting in a tinted disc,
+   and the name and its descriptor stack in the column beside it. */
+.brand {
+  align-items: center;
   display: flex;
-  min-height: var(--space-12);
+  gap: var(--space-4);
+}
+
+/* A mark, a name and a descriptor are a block, so they stand off the text
+   below them by more than the card's own rhythm. */
+.marked {
+  margin-bottom: var(--space-2);
+}
+
+.named {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
 }
 
 .eyebrow {
@@ -34,6 +48,13 @@
 
 .title {
   font: var(--text-web-h3);
+  margin: 0;
+}
+
+/* Set under the name it describes, in the smallest bold the type scale has. */
+.subtitle {
+  color: var(--ink-muted);
+  font: var(--text-label);
   margin: 0;
 }
 

@@ -6,6 +6,7 @@ import Button from '@/platform/components/Button';
 import Card from '@/platform/components/Card';
 import Hero from '@/platform/components/Hero';
 import Section from '@/platform/components/Section';
+import VesselDiagram from './components/VesselDiagram';
 
 // enums
 import { GlyphEnum } from '@/platform/enums';
@@ -64,6 +65,10 @@ const Page: FC = () => {
             <p>{t('oarbit:captions.featureRoro')}</p>
           </Card>
         </div>
+      </Section>
+
+      <Section id="systems" lead={t('oarbit:captions.systemsLead')} title={t('oarbit:headings.systems')}>
+        <VesselDiagram />
       </Section>
 
       <Section lead={t('oarbit:captions.moreToComeLead')} title={t('oarbit:headings.moreToCome')} tone="navy">

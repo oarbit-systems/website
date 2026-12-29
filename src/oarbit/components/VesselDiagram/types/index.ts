@@ -6,4 +6,5 @@ export type { default as Palette } from './Palette';
 export type { default as Point3 } from './Point3';
 export type { default as ProjectedPoint } from './ProjectedPoint';
 export type { default as Sensor } from './Sensor';
+export type { default as Turn } from './Turn';
 export type { default as VesselLine } from './VesselLine';

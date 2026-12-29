@@ -1,5 +1,5 @@
 // constants
-import { VESSEL_MAST_HEIGHT, VESSEL_MAST_STATION } from '@/home/constants';
+import { VESSEL_MAST_HEIGHT, VESSEL_MAST_STATION } from '@/oarbit/constants';
 
 // types
 import type { Sensor } from '../types';

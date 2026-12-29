@@ -20,9 +20,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         description: 'platform:captions.oarbitDescription',
         highlights: [
           'platform:captions.oarbitHighlightManuals',
-          'platform:captions.oarbitHighlightSignal',
-          'platform:captions.oarbitHighlightSource',
-          'platform:captions.oarbitHighlightLog',
+          'platform:captions.oarbitHighlightMaintenance',
+          'platform:captions.oarbitHighlightSensors',
         ],
         label: 'platform:labels.markOarbit',
         summary: 'platform:captions.oarbitSummary',
@@ -39,9 +38,8 @@ export const MENU_SECTIONS: MenuSection[] = [
         description: 'platform:captions.roroDescription',
         highlights: [
           'platform:captions.roroHighlightDevice',
-          'platform:captions.roroHighlightDocuments',
-          'platform:captions.roroHighlightUncertain',
           'platform:captions.roroHighlightVocabulary',
+          'platform:captions.roroHighlightDocuments',
         ],
         label: 'platform:labels.markRoro',
         summary: 'platform:captions.roroSummary',

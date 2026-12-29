@@ -3,49 +3,24 @@ import type { LanguageResource } from '@/platform/types';
 
 export default {
   captions: {
-    description:
-      'Oarbit is an on-board assistant that answers from your vessel’s own manuals and maintenance log, even far from signal.',
-    earlyAccessLead:
-      'Oarbit is still being built, with owners who look after their own boats. Leave an address and we will write before it launches.',
+    getInTouchLead:
+      'We are always on the lookout to connect with sailors who look after and operate their own vessels. Tell us about yours, and we will tell you what we are building.',
     heroLead:
-      'Oarbit answers from your vessel’s own manuals and maintenance log, at the chart table, even far from signal.',
-    howItWorksLead: 'The same three steps, whether you are alongside with a laptop open or hove to with wet hands.',
-    stepAsk:
-      'Ask the way you would ask an experienced crew member. Oarbit uses the boat’s own words — seacock, bilge, shore power — and explains the rare ones.',
-    stepLog:
-      'Every job goes into the maintenance log, ready for the next survey, the insurer, or whoever owns the boat after you.',
-    stepRead:
-      'Oarbit says what to do first, then why, and names the manual and page the answer came from. When it is not sure, it says so plainly.',
-    systemsLead:
-      'Oarbit holds the manual for every part of your boat, and the record of what has already been done to it.',
-    vesselDiagram:
-      'A wireframe drawing of a sailing yacht, turning slowly, with the systems on board marked and lighting in turn.',
-    whatWeBuildIntelligence:
-      'Every answer comes from Roro, the model we build ourselves. It runs on the device on board, which is why the assistant keeps working when the signal does not.',
+      "We utilise the latest emergent AI technology to build systems that troubleshoot, advise on maintenance and warn you when something is unsafe. They read your vessel's own manuals and connect to its equipment, so they know how the boat is running — however far you are from shore.",
+    oarbitSubtitle: 'Our on-board assistant',
+    roroSubtitle: 'Our marine intelligence',
     whatWeBuildLead:
-      'Oarbit Systems builds the assistant that goes on board and the intelligence that answers through it.',
-    whatWeBuildOarbit:
-      'A device that lives on the boat. Ask it a question in plain words and it answers from your own engine and equipment manuals, and from the log of what has already been done.',
+      'Our products are designed and built by people who know the technology and own the vessels it goes on, so what we make answers to the way a boat is actually run.',
+    whatWeBuildOarbit: `Oarbit is a device that lives on the boat. Ask it a question in plain words and it answers from your own vessel and equipment manuals, your maintenance and service logs or even directly from your vessel's connected systems.`,
+    whatWeBuildRoro:
+      'Roro is the intelligence that powers Oarbit, a model we train ourselves. It is trained from the ground up on marine competency and runs directly on-board.',
   },
   headings: {
-    earlyAccess: 'Get early access',
+    getInTouch: 'Come aboard!',
     hero: 'Know your boat',
-    howItWorks: 'How it works on board',
-    intelligence: 'The intelligence',
-    oarbit: 'Oarbit, the on-board assistant',
-    stepAsk: 'Ask in plain words',
-    stepLog: 'Log what you fixed',
-    stepRead: 'Read the answer, and where it came from',
-    systems: 'Every system on board',
     whatWeBuild: 'What we build',
   },
-  labels: {
-    stepOne: 'Step 1',
-    stepThree: 'Step 3',
-    stepTwo: 'Step 2',
-  },
+  labels: {},
   placeholders: {},
-  titles: {
-    page: 'Oarbit',
-  },
+  titles: {},
 } satisfies LanguageResource;

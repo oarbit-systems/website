@@ -1,6 +1,7 @@
 // types
 import type Palette from './Palette';
 import type Sensor from './Sensor';
+import type Turn from './Turn';
 import type VesselLine from './VesselLine';
 
 interface DrawVesselOptions {
@@ -14,6 +15,8 @@ interface DrawVesselOptions {
   still: boolean;
   /** Seconds since the animation began. */
   time: number;
+  /** How far the reader has turned the drawing, on top of where it would be on its own. */
+  turn: Turn;
   width: number;
 }
 

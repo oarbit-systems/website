@@ -17,6 +17,14 @@ const BASE_PITCH = 0.26;
 const PITCH_SWING = 0.05;
 const PITCH_SECONDS = 26;
 
+/**
+ * How far the eye may be carried above and below the vessel, however hard the
+ * reader turns it. Level with the deck the drawing is a set of lines on edge,
+ * and underneath it the crown of the deck comes out on the wrong side.
+ */
+const MIN_PITCH = 0.06;
+const MAX_PITCH = 1.05;
+
 /** Far enough back that the perspective reads without the near side bulging. */
 const CAMERA_DISTANCE = 24;
 
@@ -67,15 +75,20 @@ const PULSE_SECONDS = 3.2;
 /** How much of a pulse the flash itself takes up; the rest of it is the ring travelling out. */
 const FLASH_FRACTION = 0.3;
 
-/** The marker, in pixels: the dot, how much it swells on a flash, and how far the ring travels. */
-const DOT_RADIUS = 4.6;
+/**
+ * The marker, given against the vessel rather than against the canvas so a
+ * system is the same size on the boat whatever the panel is, with a floor in
+ * pixels so it does not disappear on a narrow one.
+ */
+const DOT_SIZE = 0.075;
+const DOT_FLOOR = 2.6;
 const DOT_SWELL = 0.55;
 
 /** What a marker holds between flashes, so a system is always marked and not only when it is lit. */
 const DOT_ALPHA = 0.6;
 
 /** The ring the flash sends out: how far it travels, how strongly it starts, and how fine it is drawn. */
-const RING_SPREAD = 28;
+const RING_SPREAD = 0.45;
 const RING_ALPHA = 0.6;
 const RING_WIDTH = 1.6;
 
@@ -88,11 +101,22 @@ const STILL_PHASE = 0.4;
  * and the only place that knows what time it is.
  * @param {DrawVesselOptions} options - the surface, the geometry, the palette and the moment.
  */
-const drawVessel = ({ context, height, model, palette, sensors, still, time, width }: DrawVesselOptions): void => {
+const drawVessel = ({
+  context,
+  height,
+  model,
+  palette,
+  sensors,
+  still,
+  time,
+  turn,
+  width,
+}: DrawVesselOptions): void => {
+  const drift = still ? BASE_PITCH : BASE_PITCH + Math.sin((time / PITCH_SECONDS) * TAU) * PITCH_SWING;
   const camera = {
     distance: CAMERA_DISTANCE,
-    pitch: still ? BASE_PITCH : BASE_PITCH + Math.sin((time / PITCH_SECONDS) * TAU) * PITCH_SWING,
-    yaw: still ? STILL_YAW : STILL_YAW + (time / YAW_SECONDS) * TAU,
+    pitch: Math.min(MAX_PITCH, Math.max(MIN_PITCH, drift + turn.pitch)),
+    yaw: (still ? STILL_YAW : STILL_YAW + (time / YAW_SECONDS) * TAU) + turn.yaw,
   };
   const projected = model.map(({ emphasis, points }) => ({
     emphasis,
@@ -172,11 +196,11 @@ const drawVessel = ({ context, height, model, palette, sensors, still, time, wid
     const flash = Math.max(0, 1 - phase / FLASH_FRACTION) ** 2;
     const x = originX + projected.x * scale;
     const y = originY - projected.y * scale;
-    const radius = DOT_RADIUS * projected.scale;
+    const radius = Math.max(DOT_FLOOR, DOT_SIZE * scale) * projected.scale;
 
     context.globalAlpha = (1 - phase) ** 2 * RING_ALPHA;
     context.beginPath();
-    context.arc(x, y, radius + RING_SPREAD * phase * projected.scale, 0, TAU);
+    context.arc(x, y, radius + RING_SPREAD * scale * phase * projected.scale, 0, TAU);
     context.stroke();
 
     context.globalAlpha = DOT_ALPHA + (1 - DOT_ALPHA) * flash;
