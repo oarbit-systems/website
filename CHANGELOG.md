@@ -1,3 +1,9 @@
+# [1.2.0](https://github.com/oarbit-systems/website/compare/v1.1.0...v1.2.0) (2026-12-30)
+
+### Features
+
+* rework the home page and move the vessel diagram to oarbit ([#3](https://github.com/oarbit-systems/website/issues/3)) ([c9b72b2](https://github.com/oarbit-systems/website/commit/c9b72b2a37e5559f159590be3bddc5a7dd8640ca550a969f4ec5f94eaea0d765))
+
 # [1.1.0](https://github.com/oarbit-systems/website/compare/v1.0.0...v1.1.0) (2026-12-28)
 
 ### Features
