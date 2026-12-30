@@ -84,7 +84,7 @@ const ComponentsSection: FC = () => {
               <p>{t('brand:captions.cardOffline')}</p>
             </Card>
 
-            <Card eyebrow={t('home:labels.stepThree')} title={t('home:headings.stepLog')}>
+            <Card eyebrow={t('brand:labels.sampleEyebrow')} title={t('brand:labels.sampleCardTitle')}>
               <p>{t('brand:captions.cardLog')}</p>
             </Card>
 

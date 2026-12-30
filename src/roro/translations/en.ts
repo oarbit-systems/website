@@ -3,8 +3,7 @@ import type { LanguageResource } from '@/platform/types';
 
 export default {
   captions: {
-    description:
-      'Roro is the language model inside Oarbit. It runs on the device on board, reads the boat’s own documents and names the source of every answer.',
+    description: 'The specialised marine intelligence that powers Oarbit and runs directly on-board.',
     earlyAccessLead:
       'Roro reaches people through Oarbit. If that is the thing you want, the waiting list is the way in.',
     heroLead: 'Roro is the language model that powers Oarbit. The name is the Māori word for brain.',

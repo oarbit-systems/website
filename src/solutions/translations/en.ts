@@ -19,7 +19,6 @@ export default {
   },
   labels: {
     eyebrow: 'Solutions',
-    itemTitle: '{{label}} — {{description}}',
   },
   placeholders: {},
   titles: {

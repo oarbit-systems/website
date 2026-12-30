@@ -22,62 +22,46 @@ import styles from './Page.module.css';
 const Page: FC = () => {
   const { t } = useTranslation();
 
-  usePageMeta(t('home:titles.page'), t('home:captions.description'));
+  usePageMeta(null, import.meta.env.VITE_DESCRIPTION);
 
   return (
     <>
       <Hero illustration lead={t('home:captions.heroLead')} size="home" title={t('home:headings.hero')}>
-        <Button to={ROUTE_PATHS.contact} variant="onNavy">
-          {t('platform:labels.getEarlyAccess')}
-        </Button>
-
-        <Button to={ROUTE_PATHS.solutions} variant="ghost">
-          {t('platform:labels.seeTheAssistant')}
+        <Button to={ROUTE_PATHS.products} variant="onNavy">
+          {t('platform:labels.seeOurProducts')}
         </Button>
       </Hero>
 
       <Section lead={t('home:captions.whatWeBuildLead')} title={t('home:headings.whatWeBuild')} tone="raised">
         <div className={styles.pair}>
           <Card
-            linkLabel={t('platform:labels.seeTheAssistant')}
+            linkLabel={t('platform:labels.learnMore')}
+            linkName={t('platform:labels.learnMoreAbout', { label: t('platform:labels.markOarbit') })}
             linkTo={ROUTE_PATHS.oarbit}
             logo={BrandEnum.Oarbit}
-            title={t('home:headings.oarbit')}
+            subtitle={t('home:captions.oarbitSubtitle')}
+            title={t('platform:labels.markOarbit')}
           >
             <p>{t('home:captions.whatWeBuildOarbit')}</p>
           </Card>
 
           <Card
-            linkLabel={t('platform:labels.readAboutRoro')}
+            linkLabel={t('platform:labels.learnMore')}
+            linkName={t('platform:labels.learnMoreAbout', { label: t('platform:labels.markRoro') })}
             linkTo={ROUTE_PATHS.roro}
             logo={BrandEnum.Roro}
-            title={t('home:headings.intelligence')}
+            subtitle={t('home:captions.roroSubtitle')}
+            title={t('platform:labels.markRoro')}
           >
-            <p>{t('home:captions.whatWeBuildIntelligence')}</p>
+            <p>{t('home:captions.whatWeBuildRoro')}</p>
           </Card>
         </div>
       </Section>
 
-      <Section lead={t('home:captions.howItWorksLead')} title={t('home:headings.howItWorks')}>
-        <div className={styles.steps}>
-          <Card eyebrow={t('home:labels.stepOne')} title={t('home:headings.stepAsk')}>
-            <p>{t('home:captions.stepAsk')}</p>
-          </Card>
-
-          <Card eyebrow={t('home:labels.stepTwo')} title={t('home:headings.stepRead')}>
-            <p>{t('home:captions.stepRead')}</p>
-          </Card>
-
-          <Card eyebrow={t('home:labels.stepThree')} title={t('home:headings.stepLog')}>
-            <p>{t('home:captions.stepLog')}</p>
-          </Card>
-        </div>
-      </Section>
-
-      <Section lead={t('home:captions.earlyAccessLead')} title={t('home:headings.earlyAccess')} tone="navy">
+      <Section lead={t('home:captions.getInTouchLead')} title={t('home:headings.getInTouch')} tone="navy">
         <div>
           <Button to={ROUTE_PATHS.contact} variant="onNavy">
-            {t('platform:labels.joinWaitingList')}
+            {t('platform:labels.getInTouch')}
           </Button>
         </div>
       </Section>

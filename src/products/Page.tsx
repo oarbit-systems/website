@@ -40,7 +40,8 @@ const Page: FC = () => {
               logo={brand}
               linkLabel={t('platform:labels.itemInDetail', { label: t(label) })}
               linkTo={to}
-              title={t('products:labels.itemTitle', { description: t(description), label: t(label) })}
+              subtitle={t(description)}
+              title={t(label)}
             >
               <p>{t(summary)}</p>
 

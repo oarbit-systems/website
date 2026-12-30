@@ -68,6 +68,10 @@ A static single page application: a handful of separate pages for the product, t
 │   ├── home/                 <-- /
 │   ├── notFound/             <-- everything else
 │   ├── oarbit/               <-- /products/oarbit, the on-board assistant
+│   │   ├── components/       <-- the vessel diagram, which only this page uses
+│   │   ├── constants/        <-- the figures the vessel's hull, rig and systems agree on
+│   │   ├── index.ts
+│   │   └── Page.tsx
 │   ├── platform/             <-- everything more than one page uses
 │   │   ├── components/       <-- one unit per component, each with its CSS module
 │   │   │   ├── Button/
